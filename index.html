@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laboratorio de Álgebra e Inecuaciones</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [["\\(", "\\)"]],
+        displayMath: [["\\[", "\\]"]]
+      },
+      svg: { fontCache: "global" }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">Álgebra básica</p>
+    <h1>Laboratorio de Álgebra, Intervalos e Inecuaciones</h1>
+    <p>
+      Web app didáctica para practicar clasificación de números reales,
+      operaciones con intervalos e inecuaciones lineales, cuadráticas y con valor absoluto.
+    </p>
+  </header>
+
+  <main class="layout">
+    <aside class="card side-panel">
+      <h2>Módulos</h2>
+
+      <div class="mode-grid">
+        <button class="mode-btn active" data-mode="numbers" type="button">Números reales</button>
+        <button class="mode-btn" data-mode="intervals" type="button">Intervalos</button>
+        <button class="mode-btn" data-mode="inequalities" type="button">Inecuaciones</button>
+        <button class="mode-btn" data-mode="exam" type="button">Modo examen</button>
+      </div>
+
+      <section class="info-box">
+        <h3>Contenido</h3>
+        <ul>
+          <li>Clasificación de números reales.</li>
+          <li>Unión, intersección y diferencia de intervalos.</li>
+          <li>Desigualdades cuadráticas.</li>
+          <li>Desigualdades con valor absoluto.</li>
+          <li>Representación en recta numérica.</li>
+        </ul>
+      </section>
+
+      <section class="info-box">
+        <h3>Progreso</h3>
+        <p id="progressText">Sin intentos todavía.</p>
+        <div class="progress">
+          <div id="progressBar"></div>
+        </div>
+        <button id="resetBtn" class="secondary" type="button">Reiniciar progreso</button>
+      </section>
+    </aside>
+
+    <section class="card main-panel">
+      <section id="numbersView" class="view active-view">
+        <p class="section-label">Módulo 1</p>
+        <h2>Clasificación de números reales</h2>
+        <p class="instruction">
+          Clasifica números como naturales, enteros, racionales o irracionales.
+        </p>
+
+        <div class="question-card">
+          <h3>Conjunto del examen</h3>
+          <p class="math-text">
+            \[
+              \{-9,\ -\frac{7}{2},\ 5,\ \frac{2}{3},\ 3+\sqrt{2},\ \sqrt{16},\ \pi^2,\ 8.131313\ldots\}
+            \]
+          </p>
+        </div>
+
+        <div class="tool-card">
+          <label>
+            Número a clasificar
+            <select id="numberSelect"></select>
+          </label>
+
+          <button id="classifyBtn" type="button">Clasificar</button>
+          <div id="classificationResult" class="feedback"></div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Número</th>
+                <th>Naturales</th>
+                <th>Enteros</th>
+                <th>Racionales</th>
+                <th>Irracionales</th>
+              </tr>
+            </thead>
+            <tbody id="numberTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="intervalsView" class="view">
+        <p class="section-label">Módulo 2</p>
+        <h2>Operaciones con intervalos</h2>
+        <p class="instruction">
+          Observa la unión, intersección y diferencia de intervalos en una recta numérica.
+        </p>
+
+        <div class="interval-grid">
+          <div class="interval-pill">A = (-5, 4)</div>
+          <div class="interval-pill">B = [-3, 8]</div>
+          <div class="interval-pill">C = (-∞, 2)</div>
+          <div class="interval-pill">D = [-1, +∞)</div>
+        </div>
+
+        <div class="tool-card">
+          <label>
+            Operación
+            <select id="operationSelect">
+              <option value="union">A ∪ B</option>
+              <option value="intersection">A ∩ B</option>
+              <option value="difference">A - B</option>
+              <option value="cdIntersection">C ∩ D</option>
+            </select>
+          </label>
+
+          <button id="operationBtn" type="button">Resolver operación</button>
+          <div id="operationResult" class="feedback"></div>
+        </div>
+
+        <canvas id="intervalCanvas" width="980" height="260" aria-label="Recta numérica de intervalos"></canvas>
+
+        <div class="steps-box">
+          <h3>Procedimiento</h3>
+          <ol id="operationSteps"></ol>
+        </div>
+      </section>
+
+      <section id="inequalitiesView" class="view">
+        <p class="section-label">Módulo 3</p>
+        <h2>Inecuaciones</h2>
+        <p class="instruction">
+          Selecciona una desigualdad para ver su solución, procedimiento y gráfica.
+        </p>
+
+        <div class="tool-card">
+          <label>
+            Inecuación
+            <select id="inequalitySelect"></select>
+          </label>
+
+          <button id="solveInequalityBtn" type="button">Resolver</button>
+          <div id="inequalityResult" class="feedback"></div>
+        </div>
+
+        <canvas id="inequalityCanvas" width="980" height="260" aria-label="Recta numérica de solución"></canvas>
+
+        <div class="steps-box">
+          <h3>Procedimiento</h3>
+          <ol id="inequalitySteps"></ol>
+        </div>
+      </section>
+
+      <section id="examView" class="view">
+        <p class="section-label">Módulo 4</p>
+        <h2>Modo examen</h2>
+        <p class="instruction">
+          Responde las preguntas y revisa tu resultado final.
+        </p>
+
+        <div id="examArea"></div>
+
+        <div class="action-row">
+          <button id="gradeExamBtn" type="button">Calificar</button>
+          <button id="restartExamBtn" class="secondary" type="button">Reiniciar</button>
+        </div>
+
+        <div id="examFeedback" class="feedback"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <p>Proyecto de portafolio desarrollado con HTML, CSS, JavaScript, Canvas y MathJax.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
